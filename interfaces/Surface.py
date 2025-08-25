@@ -5,7 +5,7 @@ import customtkinter as ctk
 import threading
 import os
 import ImageLoad as iml
-from logic.surface_bmt import *
+from logic.surface_bmt_useCase import calculer_surface
 from tkinter import filedialog
 
 #création du fenetre principale
@@ -36,7 +36,7 @@ class SurfaceUi(ctk.CTkFrame):
         self.button_link = ctk.CTkButton(frame_input, text="BMT", image=iml.folder_icon, width=50, height=20, command=self.changer_lien)
         self.button_link.grid(row=1, column=1, pady=(0,5), padx=(0,5))
 
-        self.button_surface = ctk.CTkButton(frame_input, text="M2.", image=iml.surface_icon, width=50, height=20)
+        self.button_surface = ctk.CTkButton(frame_input, text="M2.", image=iml.surface_icon, width=50, height=20, command=lambda:calculer_surface(self.entry_link.get(), self.bmt_name_var, self.bmt_surface_var, self))
         self.button_surface.grid(row=1, column=2, pady=(0,5), padx=(0,5))
 
         #creation de label pour contenir l'information du BMT et son surface:
@@ -79,6 +79,10 @@ class SurfaceUi(ctk.CTkFrame):
                 count += 1
         return count
 
+    def calcul_surface(self):
+        calculer_surface(self.entry_link.get(), self.bmt_name_var, self.bmt_surface_var )
+        self.frame_surface.update()
+        self.nb_var.set(value=f"{self.compter_bmt((self.link_var.get()))} bmt")
 if __name__ == '__main__':
 
     root = ctk.CTk()
